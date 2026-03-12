@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <!-- Importing Cute Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #d6336c;
+        }
+
+        /* --- Floating Hearts Animation --- */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            background-color: rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            height: 30px;
+            width: 30px;
+            margin: 0 10px;
+            transform: rotate(-45deg);
+            animation: float 6s linear infinite;
+            z-index: 0;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .heart:before { top: -15px; left: 0; }
+        .heart:after { left: 15px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* --- Main Container --- */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            z-index: 10;
+            position: relative;
+            backdrop-filter: blur(5px);
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff4d6d;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px; /* Space for moving button */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background-color: #d63354;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        /* --- Final Page Styles --- */
+        #final-page {
+            display: none;
+            text-align: left;
+        }
+
+        .love-text {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .hate-joke {
+            font-weight: bold;
+            color: #ff4d6d;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .acrostic {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .acrostic strong {
+            color: #ff4d6d;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            background: transparent;
+            color: #888;
+            font-size: 0.8rem;
+            box-shadow: none;
+        }
+        
+        .back-btn:hover {
+            background: transparent;
+            color: #ff4d6d;
+            transform: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <!-- Question Section -->
+        <div id="question-section">
+            <h1>Mohterma! ❤️</h1>
+            <p id="message-text">Kya aap Eid ke 3rd day mere sath ek choti si date par chalengi?</p>
+            
+            <div class="btn-group">
+                <button class="btn-yes" onclick="acceptDate()">Yes</button>
+                <button class="btn-no" id="noBtn" onclick="rejectDate()">No</button>
+            </div>
+        </div>
+
+        <!-- Final Message Section -->
+        <div id="final-page">
+            <h1 style="text-align: center;">I Love You! ❤️</h1>
+            
+            <p class="love-text">
+                Mohterma I love you boooooohat sara ❤️<br>
+                I hope ke aap bhi kabhi mujhse mujh jitna pyar karein,<br>
+                but us se kam bhi karein to it's ok, main manage kar lunga.<br><br>
+                But main apni taraf se pyar jatata rahunga.
+            </p>
+
+            <p class="love-text">
+                Wo kehte hain:<br>
+                <em>'Jub tak hai jaan tab tak hai jahan.'</em><br>
+                Aur meri jaan aur jahan dono aap hi ho.
+            </p>
+
+            <div class="hate-joke">
+                I HATE YOU 😋
+            </div>
+
+            <div class="acrostic">
+                <p><strong>I</strong> – I'm only yours 😋</p>
+                <p><strong>H</strong> – Happy to see you 🥰</p>
+                <p><strong>A</strong> – Always miss you 🤧</p>
+                <p><strong>T</strong> – Thinking about you 🥺</p>
+                <p><strong>E</strong> – Everything for you 🫣</p>
+                <p><strong>Y</strong> – You are mine 😊</p>
+                <p><strong>O</strong> – Only mine 🤫</p>
+                <p><strong>U</strong> – Until the end of time 😉</p>
+            </div>
+
+            <button class="back-btn" onclick="location.reload()">Start Over</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Variables ---
+        let noClickCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const messageText = document.getElementById('message-text');
+        const questionSection = document.getElementById('question-section');
+        const finalPage = document.getElementById('final-page');
+
+        // --- Floating Hearts Logic ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s"; // 3-6s duration
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // --- Interaction Logic ---
+        function rejectDate() {
+            noClickCount++;
+
+            if (noClickCount === 1) {
+                messageText.innerText = "Main kehta hun soach lo 😉";
+                moveButton();
+            } 
+            else if (noClickCount === 2) {
+                messageText.innerText = "Ek baar phir soach lo 😅";
+                moveButton();
+            } 
+            else if (noClickCount === 3) {
+                messageText.innerText = "Chalo ek last moka deta hun 😌";
+                moveButton();
+                
+                // Hide the "No" button and show two "Yes" buttons
+                noBtn.style.display = 'none';
+                
+                // Create a second Yes button
+                const secondYesBtn = document.createElement('button');
+                secondYesBtn.innerText = "Yes";
+                secondYesBtn.className = "btn-yes";
+                secondYesBtn.onclick = acceptDate;
+                
+                // Add it to the button group
+                document.querySelector('.btn-group').appendChild(secondYesBtn);
+            }
+        }
+
+        function moveButton() {
+            // Get viewport dimensions
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            // Apply new position
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function acceptDate() {
+            questionSection.style.display = 'none';
+            finalPage.style.display = 'block';
+            
+            // Add a confetti effect or more hearts
+            for(let i=0; i<20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
